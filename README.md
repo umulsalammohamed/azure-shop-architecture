@@ -7,13 +7,12 @@ A small shop in Garissa records sales and stock in a notebook. This causes lost 
 A cloud-based web application hosted on Microsoft Azure using managed Platform as a Service (PaaS) services, so the shop does not need to manage servers.
 
 ## Architecture Diagram
-
 ```mermaid
 flowchart TD
-    User[Shop Owner / Staff<br/>Phone or Laptop] -->|HTTPS| App[Azure App Service<br/>Web Application]
-    App --> SQL[(Azure SQL Database<br/>Products, Sales, Stock)]
-    App --> Storage[Azure Blob Storage<br/>Product Images & Receipts]
-    App --> KV[Azure Key Vault<br/>Passwords & Secrets]
-    Entra[Microsoft Entra ID<br/>User Login & MFA] --> App
-    Monitor[Azure Monitor<br/>Logs & Alerts] --> App
-    Backup[Automated Backup<br/>Azure SQL] --> SQL
+    User[Shop Owner and Staff] --> App[Azure App Service]
+    App --> SQL[Azure SQL Database]
+    App --> Storage[Azure Blob Storage]
+    App --> KV[Azure Key Vault]
+    Entra[Microsoft Entra ID] --> App
+    Monitor[Azure Monitor] --> App
+    ```
